@@ -1,0 +1,29 @@
+@model IEnumerable<tp1.Models.Film>
+
+@{
+    ViewData["Title"] = "Films";
+}
+
+<h1>Catalogue de films</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Titre</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var film in Model)
+        {
+            <tr>
+                <td><span class="badge">@film.Id</span></td>
+                <td>@film.Titre</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@film.Id" class="btn btn-primary">Détails</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

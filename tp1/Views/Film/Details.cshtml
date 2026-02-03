@@ -1,0 +1,14 @@
+@model tp1.Models.Film
+
+@{
+    ViewData["Title"] = "Détails du film";
+}
+
+<div class="card" style="max-width: 480px;">
+    <h1>Détails du film</h1>
+    <div class="label">Identifiant</div>
+    <div class="value">@Model.Id</div>
+    <div class="label">Titre</div>
+    <div class="value">@Model.Titre</div>
+    <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+</div>

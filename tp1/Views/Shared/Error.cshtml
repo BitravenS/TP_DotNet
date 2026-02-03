@@ -1,0 +1,17 @@
+@model ErrorViewModel
+
+@{
+    ViewData["Title"] = "Erreur";
+}
+
+<div class="card" style="max-width: 540px; border-color: var(--red);">
+    <h1 style="color: var(--red);">Une erreur est survenue</h1>
+    @if (Model.ShowRequestId)
+    {
+        <div class="label">Request ID</div>
+        <div class="value"><code style="color: var(--peach);">@Model.RequestId</code></div>
+    }
+    <p style="color: var(--subtext0); font-size: 0.9rem;">
+        En mode développement, activez <strong>ASPNETCORE_ENVIRONMENT=Development</strong> pour voir les détails de l'erreur.
+    </p>
+</div>

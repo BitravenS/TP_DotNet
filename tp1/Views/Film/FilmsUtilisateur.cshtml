@@ -1,0 +1,33 @@
+@model tp1.ViewModels.FilmUtilisateurViewModel
+
+@{
+    ViewData["Title"] = "Films de l'utilisateur";
+}
+
+<div class="card" style="max-width: 480px; margin-bottom: 2rem;">
+    <h2>Utilisateur</h2>
+    <div class="label">Identifiant</div>
+    <div class="value">@Model.Utilisateur?.Id</div>
+    <div class="label">Nom</div>
+    <div class="value">@Model.Utilisateur?.Nom</div>
+</div>
+
+<h1>Films associés</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Titre</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var film in Model.Films ?? new())
+        {
+            <tr>
+                <td><span class="badge">@film.Id</span></td>
+                <td>@film.Titre</td>
+            </tr>
+        }
+    </tbody>
+</table>
