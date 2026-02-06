@@ -1,0 +1,72 @@
+﻿[
+  {
+    "Id": 101,
+    "Name": "John Doe",
+    "IsSubscribed": true,
+    "MembershipTypeId": 1,
+    "Birthdate": "1985-01-15T00:00:00"
+  },
+  {
+    "Id": 102,
+    "Name": "Mary Smith",
+    "IsSubscribed": true,
+    "MembershipTypeId": 2,
+    "Birthdate": "1992-06-20T00:00:00"
+  },
+  {
+    "Id": 103,
+    "Name": "James Bond",
+    "IsSubscribed": false,
+    "MembershipTypeId": 1,
+    "Birthdate": "1970-11-11T00:00:00"
+  },
+  {
+    "Id": 104,
+    "Name": "Sarah Connor",
+    "IsSubscribed": true,
+    "MembershipTypeId": 1,
+    "Birthdate": "1980-05-12T00:00:00"
+  },
+  {
+    "Id": 105,
+    "Name": "Tony Stark",
+    "IsSubscribed": true,
+    "MembershipTypeId": 2,
+    "Birthdate": "1975-05-29T00:00:00"
+  },
+  {
+    "Id": 106,
+    "Name": "Bruce Wayne",
+    "IsSubscribed": true,
+    "MembershipTypeId": 2,
+    "Birthdate": "1982-02-19T00:00:00"
+  },
+  {
+    "Id": 107,
+    "Name": "Peter Parker",
+    "IsSubscribed": false,
+    "MembershipTypeId": 1,
+    "Birthdate": "2001-08-10T00:00:00"
+  },
+  {
+    "Id": 108,
+    "Name": "Natasha Romanoff",
+    "IsSubscribed": true,
+    "MembershipTypeId": 1,
+    "Birthdate": "1984-11-22T00:00:00"
+  },
+  {
+    "Id": 109,
+    "Name": "Clark Kent",
+    "IsSubscribed": false,
+    "MembershipTypeId": 1,
+    "Birthdate": "1988-02-29T00:00:00"
+  },
+  {
+    "Id": 110,
+    "Name": "Diana Prince",
+    "IsSubscribed": true,
+    "MembershipTypeId": 2,
+    "Birthdate": "1000-01-01T00:00:00"
+  }
+]

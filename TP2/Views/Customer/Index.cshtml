@@ -1,0 +1,71 @@
+@model IEnumerable<TP2.Models.Customer>
+
+@{
+    ViewData["Title"] = "Clients";
+}
+
+<div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:4rem;">
+    <div>
+        <h1 style="margin:0;">BASE CLIENTS</h1>
+        <p style="color:var(--text-muted); font-size:0.85rem;">Répertoire des membres et abonnés.</p>
+    </div>
+    <a asp-action="Create" class="btn">NOUVEAU +</a>
+</div>
+
+<div class="card" style="padding:1rem;">
+    <form method="get" style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <input name="name" value="@Context.Request.Query["name"]" placeholder="RECHERCHE PAR NOM..." class="form-control" style="margin:0; flex:1; min-width:200px;"/>
+        <select name="membershipTypeId" class="form-control" style="margin:0; width:200px;">
+            <option value="">TOUS LES ABONNEMENTS</option>
+            @foreach (var mt in (ViewBag.MembershipTypes as Microsoft.AspNetCore.Mvc.Rendering.SelectList ?? new Microsoft.AspNetCore.Mvc.Rendering.SelectList(Enumerable.Empty<object>())))
+            {
+                <option value="@mt.Value" selected="@(Context.Request.Query["membershipTypeId"] == mt.Value)">@mt.Text.ToUpper()</option>
+            }
+        </select>
+        <button type="submit" class="btn btn-secondary">FILTRER</button>
+        <a asp-action="Index" class="btn btn-secondary">RESET</a>
+    </form>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="card" style="text-align:center;color:var(--text-muted);">
+        AUCUN RÉSULTAT.
+    </div>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>NOM</th>
+                <th>ABONNEMENT</th>
+                <th>RÉDUCTION</th>
+                <th>ACTIONS</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var client in Model)
+            {
+                <tr>
+                    <td><span class="badge">@client.Id</span></td>
+                    <td style="font-weight:700;">
+                        @client.Name.ToUpper()
+                        @if (client.IsSubscribed)
+                        {
+                            <span style="color:var(--success); font-size:0.6rem; margin-left:0.5rem;">[SUB]</span>
+                        }
+                    </td>
+                    <td><span class="badge">@client.MembershipType?.DurationInMonth MOIS</span></td>
+                    <td>@client.MembershipType?.DiscountRate %</td>
+                    <td style="display:flex; gap:1rem;">
+                        <a asp-action="Edit" asp-route-id="@client.Id" style="font-size:0.7rem; font-weight:700; color:var(--text-muted);">[EDIT]</a>
+                        <a asp-action="Details" asp-route-id="@client.Id" style="font-size:0.7rem; font-weight:700; color:var(--text-muted);">[INFO]</a>
+                        <a asp-action="Delete" asp-route-id="@client.Id" style="font-size:0.7rem; font-weight:700; color:var(--danger);">[DEL]</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,24 @@
+﻿@model IEnumerable<TP2.Models.ApplicationUser>
+@{
+    ViewData["Title"] = "All Users";
+}
+
+<h2>Registered Users</h2>
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Email</th>
+        <th>City</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var user in Model)
+    {
+        <tr>
+            <td>@user.Email</td>
+            <td>@user.City</td>
+        </tr>
+    }
+    </tbody>
+</table>

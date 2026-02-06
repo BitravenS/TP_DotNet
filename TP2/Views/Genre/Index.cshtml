@@ -1,0 +1,53 @@
+@model IEnumerable<TP2.Models.Genre>
+
+@{
+    ViewData["Title"] = "Genres";
+}
+
+<div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:4rem;">
+    <div>
+        <h1 style="margin:0;">GENRES</h1>
+        <p style="color:var(--text-muted); font-size:0.85rem;">Classification des ressources par catégories.</p>
+    </div>
+    <a asp-action="Create" class="btn">NOUVEAU +</a>
+</div>
+
+<div class="card" style="padding:1rem;">
+    <form method="get" style="display:flex; gap:1rem;">
+        <input name="name" value="@Context.Request.Query["name"]" placeholder="RECHERCHE GENRE..." class="form-control" style="margin:0; flex:1;"/>
+        <button type="submit" class="btn btn-secondary">FILTRER</button>
+        <a asp-action="Index" class="btn btn-secondary">RESET</a>
+    </form>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="card" style="text-align:center;color:var(--text-muted);">
+        AUCUN RÉSULTAT.
+    </div>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>NOM DU GENRE</th>
+                <th>ACTIONS</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var genre in Model)
+            {
+                <tr>
+                    <td><span class="badge">@genre.Id</span></td>
+                    <td style="font-weight:700;">@genre.GenreName.ToUpper()</td>
+                    <td style="display:flex; gap:1rem;">
+                        <a asp-action="Edit" asp-route-id="@genre.Id" style="font-size:0.7rem; font-weight:700; color:var(--text-muted);">[EDIT]</a>
+                        <a asp-action="Delete" asp-route-id="@genre.Id" style="font-size:0.7rem; font-weight:700; color:var(--danger);">[DEL]</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

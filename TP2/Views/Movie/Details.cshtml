@@ -1,0 +1,31 @@
+@model TP2.Models.Movie
+
+@{
+    ViewData["Title"] = "Détails du film";
+}
+
+<div style="max-width:540px;">
+    <h1>Détails du film</h1>
+    <div class="card">
+        @if (!string.IsNullOrEmpty(Model.ImageFile))
+        {
+            <div style="margin-bottom:1.25rem;">
+                <img src="/images/@Model.ImageFile" style="width:100%;max-height:280px;object-fit:cover;border-radius:6px;" />
+            </div>
+        }
+        <div class="label">Identifiant</div>
+        <div class="value">@Model.Id</div>
+        <div class="label">Titre</div>
+        <div class="value">@Model.Name</div>
+        <div class="label">Genre</div>
+        <div class="value">@Model.Genre?.GenreName</div>
+        <div class="label">Stock</div>
+        <div class="value">@Model.Stock</div>
+        <div class="label">Date d'ajout</div>
+        <div class="value">@Model.DateAjoutMovie?.ToString("dd/MM/yyyy HH:mm")</div>
+        <div style="display:flex;gap:0.75rem;margin-top:1.5rem;">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Modifier</a>
+            <a asp-action="Index" class="btn btn-secondary">Retour</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "Accueil";
+}
+
+<div class="hero">
+    <h1>CINÉBASE PRO</h1>
+    <p>Système de gestion de catalogue cinématographique haute performance.</p>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <h3>FILMS</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin: 1rem 0 2rem;">Gestion complète du catalogue de films.</p>
+        <a asp-controller="Movie" asp-action="Index" class="btn btn-secondary" style="width:100%;">OUVRIR</a>
+    </div>
+
+    <div class="card">
+        <h3>CLIENTS</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin: 1rem 0 2rem;">Base de données des clients et abonnements.</p>
+        <a asp-controller="Customer" asp-action="Index" class="btn btn-secondary" style="width:100%;">OUVRIR</a>
+    </div>
+
+    <div class="card">
+        <h3>GENRES</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin: 1rem 0 2rem;">Configuration des catégories de films.</p>
+        <a asp-controller="Genre" asp-action="Index" class="btn btn-secondary" style="width:100%;">OUVRIR</a>
+    </div>
+</div>

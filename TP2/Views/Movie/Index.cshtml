@@ -1,0 +1,74 @@
+@model IEnumerable<TP2.Models.Movie>
+
+@{
+    ViewData["Title"] = "Films";
+}
+
+<div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:4rem;">
+    <div>
+        <h1 style="margin:0;">CATALOGUE FILMS</h1>
+        <p style="color:var(--text-muted); font-size:0.85rem;">Indexation globale des ressources cinématographiques.</p>
+    </div>
+    <a asp-action="Create" class="btn">NOUVEAU +</a>
+</div>
+
+<div class="card" style="padding:1rem;">
+    <form method="get" style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <input name="name" value="@Context.Request.Query["name"]" placeholder="RECHERCHE PAR TITRE..." class="form-control" style="margin:0; flex:1; min-width:200px;"/>
+        <select name="genreId" class="form-control" style="margin:0; width:200px;">
+            <option value="">TOUS LES GENRES</option>
+            @foreach (var g in (ViewBag.Genres as Microsoft.AspNetCore.Mvc.Rendering.SelectList ?? new Microsoft.AspNetCore.Mvc.Rendering.SelectList(Enumerable.Empty<object>())))
+            {
+                <option value="@g.Value" selected="@(Context.Request.Query["genreId"] == g.Value)">@g.Text.ToUpper()</option>
+            }
+        </select>
+        <button type="submit" class="btn btn-secondary">FILTRER</button>
+        <a asp-action="Index" class="btn btn-secondary">RESET</a>
+    </form>
+</div>
+
+@if (ViewBag.TotalMoviesCount != null)
+{
+    <div style="margin-bottom:2rem;">
+        <span class="badge">TOTAL : @ViewBag.TotalMoviesCount</span>
+    </div>
+}
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>AFFICHE</th>
+            <th>TITRE</th>
+            <th>GENRE</th>
+            <th>STOCK</th>
+            <th>ACTIONS</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var film in Model)
+        {
+            <tr>
+                <td><span class="badge">@film.Id</span></td>
+                <td>
+                    @if (!string.IsNullOrEmpty(film.ImageFile))
+                    {
+                        <img src="/images/@film.ImageFile" style="width:40px;height:56px;object-fit:cover;border:1px solid var(--border);" />
+                    }
+                    else
+                    {
+                        <div style="width:40px;height:56px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:0.6rem;">N/A</div>
+                    }
+                </td>
+                <td style="font-weight:700;">@film.Name.ToUpper()</td>
+                <td><span class="badge">@film.Genre?.GenreName</span></td>
+                <td>@film.Stock</td>
+                <td style="display:flex; gap:1rem;">
+                    <a asp-action="Edit" asp-route-id="@film.Id" style="font-size:0.7rem; font-weight:700; color:var(--text-muted);">[EDIT]</a>
+                    <a asp-action="Details" asp-route-id="@film.Id" style="font-size:0.7rem; font-weight:700; color:var(--text-muted);">[INFO]</a>
+                    <a asp-action="Delete" asp-route-id="@film.Id" style="font-size:0.7rem; font-weight:700; color:var(--danger);">[DEL]</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

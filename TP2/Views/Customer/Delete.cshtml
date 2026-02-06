@@ -1,0 +1,25 @@
+@model TP2.Models.Customer
+
+@{
+    ViewData["Title"] = "Supprimer le client";
+}
+
+<div style="max-width:480px;">
+    <h1>Supprimer le client</h1>
+    <div class="card" style="border-color:var(--red);">
+        <p style="color:var(--subtext0);margin-bottom:1.25rem;">
+            Êtes-vous sûr de vouloir supprimer ce client ? Cette action est irréversible.
+        </p>
+        <div class="label">Identifiant</div>
+        <div class="value">@Model.Id</div>
+        <div class="label">Nom</div>
+        <div class="value">@Model.Name</div>
+        <div class="label">Réduction</div>
+        <div class="value">@Model.MembershipType?.DiscountRate %</div>
+        <form asp-action="Delete" method="post" style="display:flex;gap:0.75rem;margin-top:1.5rem;">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Supprimer</button>
+            <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+        </form>
+    </div>
+</div>

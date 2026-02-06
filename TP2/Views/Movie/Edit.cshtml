@@ -1,0 +1,51 @@
+@model TP2.Models.MovieVM
+
+@{
+    ViewData["Title"] = "Modifier le film";
+}
+
+<div style="max-width:560px;">
+    <h1>Modifier le film</h1>
+    <div class="card">
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="movie.Id" />
+            <div class="form-group">
+                <label asp-for="movie.Name">Titre</label>
+                <input asp-for="movie.Name" class="form-control" />
+                <span asp-validation-for="movie.Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="movie.DateAjoutMovie">Date d'ajout</label>
+                <input asp-for="movie.DateAjoutMovie" type="datetime-local" class="form-control" />
+                <span asp-validation-for="movie.DateAjoutMovie" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="movie.GenreId">Genre</label>
+                <select asp-for="movie.GenreId" asp-items="ViewBag.Genres" class="form-control">
+                    <option value="">-- Sélectionner un genre --</option>
+                </select>
+                <span asp-validation-for="movie.GenreId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="movie.Stock">Stock</label>
+                <input asp-for="movie.Stock" type="number" class="form-control" />
+                <span asp-validation-for="movie.Stock" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label for="photo">Nouvelle affiche</label>
+                <input type="file" name="photo" id="photo" class="form-control" accept="image/*" />
+                @if (!string.IsNullOrEmpty(Model.movie?.ImageFile))
+                {
+                    <div style="margin-top:0.5rem;">
+                        <img src="/images/@Model.movie.ImageFile" style="height:80px;border-radius:4px;" />
+                        <div style="color:var(--overlay1);font-size:0.8rem;margin-top:0.25rem;">@Model.movie.ImageFile</div>
+                    </div>
+                }
+            </div>
+            <div style="display:flex;gap:0.75rem;margin-top:1.5rem;">
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>

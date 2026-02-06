@@ -1,0 +1,23 @@
+@model TP2.Models.Genre
+
+@{
+    ViewData["Title"] = "Modifier le genre";
+}
+
+<div style="max-width:480px;">
+    <h1>Modifier le genre</h1>
+    <div class="card">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="GenreName">Nom du genre</label>
+                <input asp-for="GenreName" class="form-control" />
+                <span asp-validation-for="GenreName" class="text-danger"></span>
+            </div>
+            <div style="display:flex;gap:0.75rem;margin-top:1.5rem;">
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
