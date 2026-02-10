@@ -1,0 +1,35 @@
+@model Client
+@using CineManager.Models
+
+@{
+    ViewData["Title"] = "Supprimer le Client";
+}
+
+<div style="max-width:600px; margin: 0 auto;">
+    <h1 style="color:var(--danger); text-align:center; margin-bottom:2rem;">CONFIRMER SUPPRESSION</h1>
+    
+    <div class="card" style="border-color:var(--danger);">
+        <p style="text-align:center; margin-bottom:2rem; font-weight:700;">DÉTRUIRE TOUTES LES DONNÉES POUR :</p>
+        <h2 style="text-align:center; margin-bottom:2rem;">@Model.FirstName.ToUpper() @Model.LastName.ToUpper()</h2>
+        
+        <div style="margin-bottom:2rem; padding:1.5rem; background:var(--surface); border:1px solid var(--border);">
+            <div class="label">ADRESSE EMAIL</div>
+            <div class="value">@Model.Email.ToUpper()</div>
+            
+            <div class="label">TÉLÉPHONE</div>
+            <div class="value">@(string.IsNullOrEmpty(Model.Phone) ? "NON RENSEIGNÉ" : Model.Phone.ToUpper())</div>
+            
+            <div class="label">TYPE D'ADHÉSION</div>
+            <div class="value"><span class="badge">@Model.MembershipType?.Name.ToUpper()</span></div>
+        </div>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            
+            <div style="display:flex; gap:1rem;">
+                <button type="submit" class="btn btn-danger" style="flex:1;">SUPPRIMER DÉFINITIVEMENT</button>
+                <a asp-action="Index" class="btn btn-secondary" style="flex:1;">ANNULER</a>
+            </div>
+        </form>
+    </div>
+</div>

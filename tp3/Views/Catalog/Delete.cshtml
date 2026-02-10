@@ -1,0 +1,23 @@
+@model CineManager.Models.Film
+
+@{
+    ViewData["Title"] = "Supprimer — " + Model.Title.ToUpper();
+}
+
+<div style="max-width:600px; margin: 0 auto;">
+    <h1 style="color:var(--danger); text-align:center; margin-bottom:2rem;">CONFIRMER SUPPRESSION</h1>
+    
+    <div class="card" style="border-color:var(--danger);">
+        <p style="text-align:center; margin-bottom:2rem; font-weight:700;">DÉTRUIRE TOUTES LES DONNÉES POUR :</p>
+        <h2 style="text-align:center; margin-bottom:2rem;">@Model.Title.ToUpper()</h2>
+        
+        <form asp-action="Delete" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+            
+            <div style="display:flex; gap:1rem;">
+                <button type="submit" class="btn btn-danger" style="flex:1;">SUPPRIMER DÉFINITIVEMENT</button>
+                <a asp-action="Index" class="btn btn-secondary" style="flex:1;">ANNULER</a>
+            </div>
+        </form>
+    </div>
+</div>

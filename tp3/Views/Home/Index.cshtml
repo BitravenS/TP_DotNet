@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "Accueil";
+}
+
+<div class="hero">
+    <h1>CINEMANAGER</h1>
+    <p>Système de gestion de catalogue cinématographique haute performance.</p>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <h3>CATALOGUE</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin: 1rem 0 2rem;">Inventaire complet des films et ressources.</p>
+        <a asp-controller="Catalog" asp-action="Index" class="btn btn-secondary" style="width:100%;">OUVRIR</a>
+    </div>
+
+    <div class="card">
+        <h3>CLIENTS</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin: 1rem 0 2rem;">Base de données des membres et abonnés.</p>
+        <a asp-controller="Clients" asp-action="Index" class="btn btn-secondary" style="width:100%;">OUVRIR</a>
+    </div>
+
+    <div class="card">
+        <h3>ADHÉSIONS</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin: 1rem 0 2rem;">Configuration des programmes de fidélité.</p>
+        <a asp-controller="MembershipTypes" asp-action="Index" class="btn btn-secondary" style="width:100%;">OUVRIR</a>
+    </div>
+</div>

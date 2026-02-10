@@ -1,0 +1,65 @@
+@model FilmListViewModel
+@using CineManager.Models.ViewModels
+
+@{
+    ViewData["Title"] = "Catalogue";
+}
+
+<div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:4rem;">
+    <div>
+        <h1 style="margin:0;">INDEX CINÉMATOGRAPHIQUE</h1>
+        <p style="color:var(--text-muted); font-size:0.85rem;">Registre global des actifs numériques.</p>
+    </div>
+    <a asp-action="Create" class="btn">NOUVEAU +</a>
+</div>
+
+<div class="card" style="padding:1rem;">
+    <form asp-action="Index" method="get" style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <input name="searchString" value="@Model.SearchString" placeholder="RECHERCHE PAR TITRE..." class="form-control" style="margin:0; flex:1; min-width:200px;"/>
+        <select name="sortBy" class="form-control" style="margin:0; width:200px;">
+            <option value="Title" selected="@(Model.SortBy == "Title")">TRIER PAR TITRE</option>
+            <option value="ReleaseDate" selected="@(Model.SortBy == "ReleaseDate")">TRIER PAR SORTIE</option>
+            <option value="Rating" selected="@(Model.SortBy == "Rating")">TRIER PAR NOTE</option>
+        </select>
+        <button type="submit" class="btn btn-secondary">FILTRER</button>
+        <a href="@Url.Action("Index")" class="btn btn-secondary">RESET</a>
+    </form>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>TITRE</th>
+            <th>GENRE</th>
+            <th>SORTIE</th>
+            <th>NOTE</th>
+            <th>DURÉE</th>
+            <th>ACTIONS</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Films)
+        {
+            <tr>
+                <td style="font-weight:700;">@item.Title.ToUpper()</td>
+                <td><span class="badge">@item.Genre?.Name.ToUpper()</span></td>
+                <td style="font-size:0.75rem; color:var(--text-muted);">@item.ReleaseDate.ToString("yyyy")</td>
+                <td><span class="badge" style="color:var(--success); border-color:var(--success);">@item.Rating / 10</span></td>
+                <td style="font-size:0.75rem;">@item.Duration MIN</td>
+                <td style="display:flex; gap:1rem;">
+                    <a asp-action="Edit" asp-route-id="@item.Id" style="font-size:0.7rem; font-weight:700; color:var(--text-muted);">[EDIT]</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" style="font-size:0.7rem; font-weight:700; color:var(--text-muted);">[INFO]</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" style="font-size:0.7rem; font-weight:700; color:var(--danger);">[DEL]</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div style="display:flex; gap:0.5rem; justify-content:center; margin-top:2rem;">
+    @for (int i = 1; i <= Model.TotalPages; i++)
+    {
+        <a asp-action="Index" asp-route-page="@i" asp-route-searchString="@Model.SearchString" asp-route-sortBy="@Model.SortBy" 
+           class="btn @(i == Model.CurrentPage ? "" : "btn-secondary")" style="padding: 0.4rem 0.8rem; font-size:0.65rem;">@i</a>
+    }
+</div>

@@ -1,0 +1,65 @@
+@model CineManager.Models.ViewModels.FilmVM
+
+@{
+    ViewData["Title"] = "Indexation — Nouveau Film";
+}
+
+<h1 style="margin-bottom:4rem;">NOUVEAU FILM</h1>
+
+<div class="card" style="max-width:600px;">
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <label asp-for="Film.Title">TITRE</label>
+            <input asp-for="Film.Title" class="form-control" />
+            <span asp-validation-for="Film.Title" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Film.Description">DESCRIPTION</label>
+            <textarea asp-for="Film.Description" class="form-control" rows="5" style="resize:none;"></textarea>
+            <span asp-validation-for="Film.Description" class="text-danger"></span>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+            <div class="form-group">
+                <label asp-for="Film.ReleaseDate">DATE DE SORTIE</label>
+                <input asp-for="Film.ReleaseDate" type="date" class="form-control" />
+                <span asp-validation-for="Film.ReleaseDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Film.Duration">DURÉE (MIN)</label>
+                <input asp-for="Film.Duration" type="number" class="form-control" />
+                <span asp-validation-for="Film.Duration" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+            <div class="form-group">
+                <label asp-for="Film.Rating">RATING (0-10)</label>
+                <input asp-for="Film.Rating" type="number" step="0.1" class="form-control" />
+                <span asp-validation-for="Film.Rating" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Film.GenreId">GENRE</label>
+                <select asp-for="Film.GenreId" class="form-control">
+                    <option value="">-- SÉLECTION --</option>
+                    @foreach (var genre in ViewBag.Genres)
+                    {
+                        <option value="@genre.Id">@genre.Name.ToUpper()</option>
+                    }
+                </select>
+                <span asp-validation-for="Film.GenreId" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Photo">AFFICHE</label>
+            <input asp-for="Photo" type="file" class="form-control" />
+        </div>
+
+        <div style="display:flex; gap:1rem; margin-top:2rem;">
+            <button type="submit" class="btn" style="flex:1;">CRÉER</button>
+            <a asp-action="Index" class="btn btn-secondary" style="flex:1;">ANNULER</a>
+        </div>
+    </form>
+</div>
