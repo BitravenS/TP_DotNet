@@ -1,0 +1,32 @@
+@model List<AssetStore.Models.Genre>
+
+@{
+    ViewData["Title"] = "Genres du Repository";
+}
+
+<div style="margin-bottom:2rem;">
+    <a href="@Url.Action("Index", "Repository")" style="color:var(--text-muted); font-size:0.75rem; font-weight:700;">&larr; RETOUR RÉPOSITORY</a>
+</div>
+
+<h1 style="margin-bottom:4rem;">CLASSIFICATION GENRES (@Model.Count)</h1>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="card" style="text-align:center; color:var(--text-muted);">AUCUN RÉSULTAT.</div>
+}
+else
+{
+    <div class="grid">
+        @foreach (var genre in Model)
+        {
+            <div class="card">
+                <h3 style="color:var(--primary);">@genre.Name.ToUpper()</h3>
+                <p style="color:var(--text-muted); font-size:0.8rem; margin: 1rem 0 2rem;">@(string.IsNullOrEmpty(genre.Description) ? "PAS DE DESCRIPTION DISPONIBLE." : genre.Description.ToUpper())</p>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span class="badge">ACTIFS : @(genre.Items?.Count ?? 0)</span>
+                    <span style="font-size:0.6rem; color:var(--text-muted); font-weight:700;">ID: @genre.Id</span>
+                </div>
+            </div>
+        }
+    </div>
+}

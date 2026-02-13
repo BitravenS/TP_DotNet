@@ -1,0 +1,71 @@
+@model Member
+@using AssetStore.Models
+
+@{
+    ViewData["Title"] = "Modifier Membre";
+}
+
+<div style="max-width:600px;">
+    <h1 style="margin-bottom:0.5rem;">MODIFIER MEMBRE</h1>
+    <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:4rem;">Mise à jour des informations du profil.</p>
+
+    <div class="card">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="text-danger" style="margin-bottom:2rem; font-size:0.8rem;"></div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:2rem;">
+                <div class="form-group">
+                    <label asp-for="FirstName">PRÉNOM</label>
+                    <input asp-for="FirstName" class="form-control" />
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="LastName">NOM</label>
+                    <input asp-for="LastName" class="form-control" />
+                    <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email">ADRESSE EMAIL</label>
+                <input asp-for="Email" type="email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Phone">TÉLÉPHONE</label>
+                <input asp-for="Phone" type="tel" class="form-control" />
+                <span asp-validation-for="Phone" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="MembershipTypeId">TYPE D'ADHÉSION</label>
+                <select asp-for="MembershipTypeId" class="form-control">
+                    @foreach (var membership in ViewBag.MembershipTypes)
+                    {
+                        <option value="@membership.Id" selected="@(Model.MembershipTypeId == membership.Id)">
+                            @membership.Name.ToUpper() – @membership.DiscountRate%
+                        </option>
+                    }
+                </select>
+                <span asp-validation-for="MembershipTypeId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group" style="display:flex; align-items:center; gap:1rem; margin-bottom:2rem;">
+                <input asp-for="IsSubscribedToNewsletter" type="checkbox" style="width:20px; height:20px; accent-color:var(--primary);" />
+                <label asp-for="IsSubscribedToNewsletter" style="margin:0;">ABONNÉ À LA LETTRE D'ACTUALITÉS</label>
+            </div>
+
+            <div style="display:flex; gap:1rem; margin-top:2rem;">
+                <button type="submit" class="btn" style="flex:1;">ENREGISTRER</button>
+                <a asp-action="Index" class="btn btn-secondary" style="flex:1;">ANNULER</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

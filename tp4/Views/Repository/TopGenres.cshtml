@@ -1,0 +1,44 @@
+@model List<(string GenreName, int ItemCount)>
+
+@{
+    ViewData["Title"] = "Top Genres";
+}
+
+<div class="">
+    <div class="-row">
+        <div>
+            <a href="@Url.Action("Index", "Repository")" class="modern-back-link">← Retour</a>
+            <h1 class="h1">🏆 Top 3 Genres</h1>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <div class="modern-top-genres">
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                var medal = i == 0 ? "🥇" : i == 1 ? "🥈" : "🥉";
+                var percentage = Model[0].ItemCount > 0 ? (Model[i].ItemCount * 100) / Model[0].ItemCount : 0;
+
+                <div class="modern-genre-ranking">
+                    <div class="modern-rank-medal">@medal</div>
+                    <div class="modern-rank-content">
+                        <h3 class="modern-rank-name">@Model[i].GenreName</h3>
+                        <div class="modern-rank-bar">
+                            <div class="modern-rank-fill" style="width: @percentage%"></div>
+                        </div>
+                        <p class="modern-rank-count">@Model[i].ItemCount films</p>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="modern-empty-state">
+            <p>Aucun genre trouvé.</p>
+        </div>
+    }
+</div>
+
+}

@@ -1,0 +1,55 @@
+@model List<AssetStore.Models.Member>
+
+@{
+    ViewData["Title"] = "Newsletter Subscribers";
+}
+
+<div class="">
+    <div class="-row">
+        <div>
+            <a href="@Url.Action("Index", "Repository")" class="modern-back-link">← Retour</a>
+            <h1 class="h1">📧 Abonnés Newsletter</h1>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <div class="modern-table-wrapper">
+            <table class="modern-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Email</th>
+                        <th>Type</th>
+                        <th>Réduction</th>
+                        <th>Date d'inscription</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var customer in Model)
+                    {
+                        <tr>
+                            <td>@customer.Id</td>
+                            <td>@customer.FirstName @customer.LastName</td>
+                            <td>@customer.Email</td>
+                            <td>@customer.MembershipType?.Name</td>
+                            <td>
+                                <span class="modern-discount-badge">@customer.MembershipType?.DiscountRate.ToString("F0")%</span>
+                            </td>
+                            <td>@customer.RegistrationDate.ToString("dd/MM/yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="modern-empty-state">
+            <p>Aucun abonné newsletter trouvé.</p>
+        </div>
+    }
+</div>
+
+}

@@ -1,0 +1,40 @@
+@model List<AssetStore.Services.ItemServiceDTO>
+
+@{
+    ViewData["Title"] = ViewBag.Title;
+}
+
+<h1 style="margin-bottom:0.5rem;">@ViewBag.Title</h1>
+<p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:4rem;">@ViewBag.Description</p>
+
+<div class="card" style="padding:0;">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>TITRE</th>
+                <th>GENRE</th>
+                <th>RATING</th>
+                <th>SORTIE</th>
+                <th>STOCK</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><span class="badge">@item.Id</span></td>
+                    <td style="font-weight:700;">@item.Title.ToUpper()</td>
+                    <td><span class="badge">@item.GenreName.ToUpper()</span></td>
+                    <td><span class="badge" style="color:var(--success); border-color:var(--success);">@item.Rating / 10</span></td>
+                    <td style="font-size:0.75rem; color:var(--text-muted);">@item.ReleaseDate.ToString("dd/MM/yyyy")</td>
+                    <td style="font-weight:700;">@item.Stock UNITÉS</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top:4rem; text-align:center;">
+    <a asp-action="Index" class="btn btn-secondary">&larr; RETOUR SERVICES</a>
+</div>

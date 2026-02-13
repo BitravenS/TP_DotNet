@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Repository Demo";
+}
+
+<h1 style="margin-bottom:0.5rem;">RÉPOSITORY INTERFACE</h1>
+<p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:4rem;">Visualisation des patterns d'accès aux données EF Core.</p>
+
+<div class="grid">
+    <div class="card">
+        <h3>FILMS</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin: 1rem 0 2rem;">Total des ressources : @ViewBag.TotalItems</p>
+        <a asp-action="Items" class="btn btn-secondary" style="width:100%;">VOIR TOUT</a>
+    </div>
+
+    <div class="card">
+        <h3>MEMBRES</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin: 1rem 0 2rem;">Total des inscrits : @ViewBag.TotalMembers</p>
+        <a asp-action="Members" class="btn btn-secondary" style="width:100%;">VOIR TOUT</a>
+    </div>
+
+    <div class="card">
+        <h3>GENRES</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin: 1rem 0 2rem;">Catégories actives : @ViewBag.TotalGenres</p>
+        <a asp-action="Genres" class="btn btn-secondary" style="width:100%;">VOIR TOUT</a>
+    </div>
+</div>
+
+<h2 style="margin: 4rem 0 2rem;">REQUÊTES SPÉCIFIQUES</h2>
+
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1rem;">
+    <a asp-action="ItemsWithStock" class="card" style="margin:0; text-align:center; padding:1.5rem; border-color:var(--success);">
+        <div style="font-weight:700; font-size:0.75rem; color:var(--success);">[STOCK ACTIF]</div>
+        <div style="font-size:0.85rem; margin-top:0.5rem;">FILMS DISPONIBLES</div>
+    </a>
+    
+    <a asp-action="TopGenres" class="card" style="margin:0; text-align:center; padding:1.5rem; border-color:var(--primary);">
+        <div style="font-weight:700; font-size:0.75rem; color:var(--primary);">[TOP ANALYTICS]</div>
+        <div style="font-size:0.85rem; margin-top:0.5rem;">TOP 3 GENRES</div>
+    </a>
+
+    <a asp-action="NewsletterSubscribers" class="card" style="margin:0; text-align:center; padding:1.5rem; border-color:var(--info);">
+        <div style="font-weight:700; font-size:0.75rem; color:var(--info);">[NEWSLETTER]</div>
+        <div style="font-size:0.85rem; margin-top:0.5rem;">ABONNÉS ACTIFS</div>
+    </a>
+
+    <a asp-action="HighDiscountMembers" class="card" style="margin:0; text-align:center; padding:1.5rem; border-color:var(--warning);">
+        <div style="font-weight:700; font-size:0.75rem; color:var(--warning);">[PREMIUM]</div>
+        <div style="font-size:0.85rem; margin-top:0.5rem;">REMISE > 10%</div>
+    </a>
+</div>

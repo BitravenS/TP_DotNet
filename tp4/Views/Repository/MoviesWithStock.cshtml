@@ -1,0 +1,57 @@
+@model List<AssetStore.Models.Item>
+
+@{
+    ViewData["Title"] = "Items with Stock";
+}
+
+<div class="">
+    <div class="-row">
+        <div>
+            <a href="@Url.Action("Index", "Repository")" class="modern-back-link">← Retour</a>
+            <h1 class="h1">📦 Films en Stock</h1>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <div class="modern-table-wrapper">
+            <table class="modern-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Titre</th>
+                        <th>Genre</th>
+                        <th>Stock</th>
+                        <th>Note</th>
+                        <th>Date de sortie</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var movie in Model)
+                    {
+                        <tr>
+                            <td>@movie.Id</td>
+                            <td>@movie.Title</td>
+                            <td>@movie.Genre?.Name</td>
+                            <td>
+                                <span class="modern-stock-badge">@movie.Stock</span>
+                            </td>
+                            <td>
+                                <span class="modern-rating">★ @movie.Rating.ToString("F1")</span>
+                            </td>
+                            <td>@movie.ReleaseDate.ToString("dd/MM/yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="modern-empty-state">
+            <p>Aucun film en stock.</p>
+        </div>
+    }
+</div>
+
+}

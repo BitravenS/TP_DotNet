@@ -1,0 +1,42 @@
+@model List<AssetStore.Models.Item>
+
+@{
+    ViewData["Title"] = "Films du Repository";
+}
+
+<div style="margin-bottom:2rem;">
+    <a href="@Url.Action("Index", "Repository")" style="color:var(--text-muted); font-size:0.75rem; font-weight:700;">&larr; RETOUR RÉPOSITORY</a>
+</div>
+
+<h1 style="margin-bottom:4rem;">RÉSULTATS INVENTAIRE (@Model.Count)</h1>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="card" style="text-align:center; color:var(--text-muted);">AUCUN RÉSULTAT.</div>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>TITRE DE L'ACTIF</th>
+                <th>CATÉGORIE</th>
+                <th>ÉVALUATION</th>
+                <th>STOCK</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><span class="badge">@item.Id</span></td>
+                    <td style="font-weight:700;">@item.Title.ToUpper()</td>
+                    <td><span class="badge">@item.Genre?.Name.ToUpper()</span></td>
+                    <td><span class="badge" style="color:var(--success); border-color:var(--success);">@item.Rating / 10</span></td>
+                    <td style="font-weight:700;">@item.Stock UNITÉS</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

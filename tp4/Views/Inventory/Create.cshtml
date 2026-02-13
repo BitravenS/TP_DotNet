@@ -1,0 +1,83 @@
+@model AssetStore.Models.ViewModels.ItemVM
+@using AssetStore.Models.ViewModels
+
+@{
+    ViewData["Title"] = "Nouvel Article";
+}
+
+<div style="max-width:600px;">
+    <h1 style="margin-bottom:0.5rem;">NOUVEAU FILM / ARTICLE</h1>
+    <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:4rem;">Indexation d'une nouvelle ressource dans l'inventaire.</p>
+
+    <div class="card">
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger" style="margin-bottom:2rem; font-size:0.8rem;"></div>
+
+            <div class="form-group">
+                <label asp-for="Item.Title">TITRE</label>
+                <input asp-for="Item.Title" class="form-control" placeholder="EX: INCEPTION" />
+                <span asp-validation-for="Item.Title" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Item.Description">DESCRIPTION</label>
+                <textarea asp-for="Item.Description" class="form-control" rows="4" placeholder="DESCRIPTION DÉTAILLÉE..."></textarea>
+                <span asp-validation-for="Item.Description" class="text-danger"></span>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:2rem;">
+                <div class="form-group">
+                    <label asp-for="Item.ReleaseDate">DATE DE SORTIE</label>
+                    <input asp-for="Item.ReleaseDate" type="date" class="form-control" />
+                    <span asp-validation-for="Item.ReleaseDate" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Item.Duration">DURÉE (MIN)</label>
+                    <input asp-for="Item.Duration" type="number" class="form-control" placeholder="120" />
+                    <span asp-validation-for="Item.Duration" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:2rem;">
+                <div class="form-group">
+                    <label asp-for="Item.Rating">NOTE (0-10)</label>
+                    <input asp-for="Item.Rating" type="number" step="0.1" class="form-control" placeholder="8.5" />
+                    <span asp-validation-for="Item.Rating" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Item.GenreId">GENRE</label>
+                    <select asp-for="Item.GenreId" class="form-control">
+                        <option value="">-- SÉLECTION --</option>
+                        @foreach (var genre in ViewBag.Genres)
+                        {
+                            <option value="@genre.Id">@genre.Name.ToUpper()</option>
+                        }
+                    </select>
+                    <span asp-validation-for="Item.GenreId" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Item.Stock">STOCK DISPONIBLE</label>
+                <input asp-for="Item.Stock" type="number" class="form-control" placeholder="10" />
+                <span asp-validation-for="Item.Stock" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Photo">IMAGE / AFFICHE</label>
+                <input asp-for="Photo" type="file" class="form-control" accept="image/*" />
+            </div>
+
+            <div style="display:flex; gap:1rem; margin-top:2rem;">
+                <button type="submit" class="btn" style="flex:1;">CRÉER</button>
+                <a asp-action="Index" class="btn btn-secondary" style="flex:1;">ANNULER</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

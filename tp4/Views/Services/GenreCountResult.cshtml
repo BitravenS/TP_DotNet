@@ -1,0 +1,25 @@
+@model List<AssetStore.Services.GenreCountDTO>
+
+@{
+    ViewData["Title"] = ViewBag.Title;
+}
+
+<h1 style="margin-bottom:0.5rem;">@ViewBag.Title</h1>
+<p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:4rem;">@ViewBag.Description</p>
+
+<div class="grid">
+    @for (int i = 0; i < Model.Count; i++)
+    {
+        var genre = Model[i];
+        <div class="card" style="text-align:center;">
+            <div style="font-size:2rem; margin-bottom:1rem;">@(i == 0 ? "🥇" : i == 1 ? "🥈" : "🥉")</div>
+            <h3 style="margin-bottom:0.5rem;">@genre.GenreName.ToUpper()</h3>
+            <div style="font-size:1.5rem; font-weight:700; color:var(--primary);">@genre.ItemCount</div>
+            <div style="font-size:0.6rem; color:var(--text-muted); font-weight:700; margin-top:0.5rem;">ACTIFS RÉPERTORIÉS</div>
+        </div>
+    }
+</div>
+
+<div style="margin-top:4rem; text-align:center;">
+    <a asp-action="Index" class="btn btn-secondary">&larr; RETOUR SERVICES</a>
+</div>

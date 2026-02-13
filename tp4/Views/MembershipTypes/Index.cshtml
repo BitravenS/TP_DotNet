@@ -1,0 +1,39 @@
+@model IEnumerable<AssetStore.Models.MembershipType>
+
+@{
+    ViewData["Title"] = "Adhésions";
+}
+
+<div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:4rem;">
+    <div>
+        <h1 style="margin:0;">PROGRAMMES MEMBRES</h1>
+        <p style="color:var(--text-muted); font-size:0.85rem;">Configuration des paliers de réduction.</p>
+    </div>
+    <a asp-action="Create" class="btn">NOUVELLE ADHÉSION +</a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>NOM DU PROGRAMME</th>
+            <th>RÉDUCTION</th>
+            <th>DESCRIPTION</th>
+            <th>ACTIONS</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td style="font-weight:700;">@item.Name.ToUpper()</td>
+                <td><span class="badge" style="color:var(--success); border-color:var(--success);">@item.DiscountRate %</span></td>
+                <td style="font-size:0.8rem; color:var(--text-muted);">@(string.IsNullOrEmpty(item.Description) ? "AUCUNE DESCRIPTION" : item.Description.ToUpper())</td>
+                <td style="display:flex; gap:1rem;">
+                    <a asp-action="Edit" asp-route-id="@item.Id" style="font-size:0.7rem; font-weight:700; color:var(--text-muted);">[EDIT]</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" style="font-size:0.7rem; font-weight:700; color:var(--text-muted);">[INFO]</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" style="font-size:0.7rem; font-weight:700; color:var(--danger);">[DEL]</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

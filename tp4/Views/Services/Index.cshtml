@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Services LINQ";
+}
+
+<div class="hero">
+    <h1>SERVICES LINQ</h1>
+    <p>Infrastructure d'analyse de données EF Core et LINQ.</p>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <h3>ACTION EN STOCK</h3>
+        <p style="color:var(--text-muted); font-size:0.8rem; margin: 1rem 0 2rem;">Films du genre Action avec stock disponible.</p>
+        <a asp-action="ActionItemsWithStock" class="btn btn-secondary" style="width:100%;">EXÉCUTER</a>
+    </div>
+
+    <div class="card">
+        <h3>TRI CHRONOLOGIQUE</h3>
+        <p style="color:var(--text-muted); font-size:0.8rem; margin: 1rem 0 2rem;">Index complet trié par date et titre.</p>
+        <a asp-action="ItemsSorted" class="btn btn-secondary" style="width:100%;">EXÉCUTER</a>
+    </div>
+
+    <div class="card">
+        <h3>COMPTAGE GLOBAL</h3>
+        <p style="color:var(--text-muted); font-size:0.8rem; margin: 1rem 0 2rem;">Calcul du volume total des actifs.</p>
+        <a asp-action="TotalItemCount" class="btn btn-secondary" style="width:100%;">EXÉCUTER</a>
+    </div>
+
+    <div class="card">
+        <h3>MEMBRES PREMIUM</h3>
+        <p style="color:var(--text-muted); font-size:0.8rem; margin: 1rem 0 2rem;">Abonnés newsletter avec remise > 10%.</p>
+        <a asp-action="SubscribedMembersHighDiscount" class="btn btn-secondary" style="width:100%;">EXÉCUTER</a>
+    </div>
+
+    <div class="card">
+        <h3>PROJECTIONS GENRES</h3>
+        <p style="color:var(--text-muted); font-size:0.8rem; margin: 1rem 0 2rem;">Jointures formatées "Titre - Genre".</p>
+        <a asp-action="ItemsWithGenres" class="btn btn-secondary" style="width:100%;">EXÉCUTER</a>
+    </div>
+
+    <div class="card">
+        <h3>ANALYTICS TOP 3</h3>
+        <p style="color:var(--text-muted); font-size:0.8rem; margin: 1rem 0 2rem;">Top 3 des catégories les plus denses.</p>
+        <a asp-action="Top3GenresWithMostItems" class="btn btn-secondary" style="width:100%;">EXÉCUTER</a>
+    </div>
+</div>
+
+<div style="margin-top:4rem; text-align:center;">
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">&larr; RETOUR ACCUEIL</a>
+</div>

@@ -1,0 +1,51 @@
+@model List<AssetStore.Models.Member>
+
+@{
+    ViewData["Title"] = "Membres du Repository";
+}
+
+<div style="margin-bottom:2rem;">
+    <a href="@Url.Action("Index", "Repository")" style="color:var(--text-muted); font-size:0.75rem; font-weight:700;">&larr; RETOUR RÉPOSITORY</a>
+</div>
+
+<h1 style="margin-bottom:4rem;">RÉSULTATS MEMBRES (@Model.Count)</h1>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="card" style="text-align:center; color:var(--text-muted);">AUCUN RÉSULTAT.</div>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>NOM COMPLET</th>
+                <th>ADRESSE EMAIL</th>
+                <th>PROGRAMME</th>
+                <th>STATUS</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var member in Model)
+            {
+                <tr>
+                    <td><span class="badge">@member.Id</span></td>
+                    <td style="font-weight:700;">@member.FirstName.ToUpper() @member.LastName.ToUpper()</td>
+                    <td style="font-size:0.75rem; color:var(--text-muted);">@member.Email.ToUpper()</td>
+                    <td><span class="badge">@member.MembershipType?.Name.ToUpper()</span></td>
+                    <td>
+                        @if (member.IsSubscribedToNewsletter)
+                        {
+                            <span style="color:var(--success); font-weight:700; font-size:0.65rem;">[ABONNÉ]</span>
+                        }
+                        else
+                        {
+                            <span style="color:var(--text-muted); font-size:0.65rem;">[INACTIF]</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

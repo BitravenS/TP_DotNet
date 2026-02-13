@@ -1,0 +1,61 @@
+@model List<AssetStore.Models.Member>
+
+@{
+    ViewData["Title"] = "High Discount Members";
+}
+
+<div class="">
+    <div class="-row">
+        <div>
+            <a href="@Url.Action("Index", "Repository")" class="modern-back-link">← Retour</a>
+            <h1 class="h1">💎 Clients Premium (Réduction > 10%)</h1>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <div class="modern-table-wrapper">
+            <table class="modern-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Email</th>
+                        <th>Téléphone</th>
+                        <th>Type d'abonnement</th>
+                        <th>Réduction</th>
+                        <th>Date d'inscription</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var customer in Model)
+                    {
+                        <tr class="modern-premium-row">
+                            <td>@customer.Id</td>
+                            <td>
+                                <strong>@customer.FirstName @customer.LastName</strong>
+                            </td>
+                            <td>@customer.Email</td>
+                            <td>@customer.Phone</td>
+                            <td>
+                                <span class="modern-membership-badge">@customer.MembershipType?.Name</span>
+                            </td>
+                            <td>
+                                <span class="modern-premium-discount">@customer.MembershipType?.DiscountRate.ToString("F0")%</span>
+                            </td>
+                            <td>@customer.RegistrationDate.ToString("dd/MM/yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="modern-empty-state">
+            <p>Aucun client premium trouvé.</p>
+        </div>
+    }
+</div>
+
+}

@@ -1,0 +1,73 @@
+@model List<AssetStore.Models.Member>
+
+@{
+    ViewData["Title"] = "Search Members Results";
+    var searchTerm = ViewBag.SearchTerm ?? "Aucun terme";
+}
+
+<div class="">
+    <div class="-row">
+        <div>
+            <a href="@Url.Action("Index", "Repository")" class="modern-back-link">← Retour</a>
+            <h1 class="h1">🔍 Résultats Clients: "@searchTerm"</h1>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <div class="modern-results-info">
+            <span class="modern-results-count">@Model.Count client(s) trouvé(s)</span>
+        </div>
+
+        <div class="modern-table-wrapper">
+            <table class="modern-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Prénom</th>
+                        <th>Nom</th>
+                        <th>Email</th>
+                        <th>Téléphone</th>
+                        <th>Type</th>
+                        <th>Réduction</th>
+                        <th>Newsletter</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var customer in Model)
+                    {
+                        <tr>
+                            <td>@customer.Id</td>
+                            <td>@customer.FirstName</td>
+                            <td>@customer.LastName</td>
+                            <td>@customer.Email</td>
+                            <td>@customer.Phone</td>
+                            <td>@customer.MembershipType?.Name</td>
+                            <td>
+                                <span class="modern-discount-badge">@customer.MembershipType?.DiscountRate.ToString("F0")%</span>
+                            </td>
+                            <td>
+                                @if (customer.IsSubscribedToNewsletter)
+                                {
+                                    <span class="modern-newsletter-badge yes">✓ Oui</span>
+                                }
+                                else
+                                {
+                                    <span class="modern-newsletter-badge no">✕ Non</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="modern-empty-state">
+            <p>Aucun client ne correspond à votre recherche: "@searchTerm"</p>
+        </div>
+    }
+</div>
+
+}

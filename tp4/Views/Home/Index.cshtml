@@ -1,0 +1,34 @@
+@{
+    ViewData["Title"] = "Accueil";
+}
+
+<div class="hero">
+    <h1>ASSETSTORE</h1>
+    <p>Système de gestion d'actifs et d'inventaire cinématographique.</p>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <h3>INVENTAIRE</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin: 1rem 0 2rem;">Gestion globale des articles et films.</p>
+        <a asp-controller="Inventory" asp-action="Index" class="btn btn-secondary" style="width:100%;">OUVRIR</a>
+    </div>
+
+    <div class="card">
+        <h3>MEMBRES</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin: 1rem 0 2rem;">Base de données des clients enregistrés.</p>
+        <a asp-controller="Members" asp-action="Index" class="btn btn-secondary" style="width:100%;">OUVRIR</a>
+    </div>
+
+    <div class="card">
+        <h3>ADHÉSIONS</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin: 1rem 0 2rem;">Configuration des programmes membres.</p>
+        <a asp-controller="MembershipTypes" asp-action="Index" class="btn btn-secondary" style="width:100%;">OUVRIR</a>
+    </div>
+
+    <div class="card">
+        <h3>SERVICES</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin: 1rem 0 2rem;">Tests d'intégration LINQ & EF Core.</p>
+        <a asp-controller="Services" asp-action="Index" class="btn btn-secondary" style="width:100%;">OUVRIR</a>
+    </div>
+</div>

@@ -1,0 +1,51 @@
+@model AssetStore.Models.Item
+@using AssetStore.Models
+
+@{
+    ViewData["Title"] = "Détails — " + Model.Title.ToUpper();
+}
+
+<div style="margin-bottom:2rem;">
+    <a asp-action="Index" style="color:var(--text-muted); font-size:0.75rem; font-weight:700;">&larr; RETOUR À L'INVENTAIRE</a>
+</div>
+
+<div style="display:grid; grid-template-columns: 300px 1fr; gap:4rem;">
+    <div>
+        @if (!string.IsNullOrEmpty(Model.ImageFile))
+        {
+            <img src="~/images/@Model.ImageFile" style="width:100%; border:1px solid var(--border);" />
+        }
+        else
+        {
+            <div style="width:100%; aspect-ratio:2/3; background:var(--surface); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-size:0.75rem;">IMAGE INDISPONIBLE</div>
+        }
+    </div>
+
+    <div>
+        <h1 style="margin-bottom:0.5rem;">@Model.Title.ToUpper()</h1>
+        <div style="display:flex; gap:1rem; margin-bottom:2rem;">
+            <span class="badge">@Model.Genre?.Name</span>
+            <span class="badge">@Model.Rating / 10</span>
+            <span class="badge">STOCK: @Model.Stock</span>
+        </div>
+
+        <div class="card">
+            <div class="label">DATE DE SORTIE</div>
+            <div class="value">@Model.ReleaseDate.ToString("dd MMMM yyyy").ToUpper()</div>
+
+            <div class="label">DURÉE</div>
+            <div class="value">@Model.Duration MINUTES</div>
+
+            <div class="label">DESCRIPTION</div>
+            <div class="value" style="line-height:1.6; color:var(--text-muted);">@Model.Description</div>
+
+            <div class="label">INDEXATION</div>
+            <div class="value" style="font-size:0.75rem;">AJOUTÉ LE @Model.DateAjoutItem.ToString("g").ToUpper()</div>
+        </div>
+
+        <div style="display:flex; gap:1rem; margin-top:2rem;">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn" style="flex:1;">MODIFIER</a>
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger" style="flex:1;">SUPPRIMER</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,75 @@
+@model MemberListViewModel
+@using AssetStore.Models.ViewModels
+
+@{
+    ViewData["Title"] = "Membres";
+}
+
+<div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:4rem;">
+    <div>
+        <h1 style="margin:0;">RÉPERTOIRE MEMBRES</h1>
+        <p style="color:var(--text-muted); font-size:0.85rem;">Gestion des profils clients AssetStore.</p>
+    </div>
+    <a asp-action="Create" class="btn">NOUVEAU +</a>
+</div>
+
+<div class="card" style="padding:1rem;">
+    <form asp-action="Index" method="get" style="display:flex; gap:1rem;">
+        <input name="searchString" value="@Model.SearchString" placeholder="RECHERCHE NOM OU EMAIL..." class="form-control" style="margin:0; flex:1;"/>
+        <button type="submit" class="btn btn-secondary">FILTRER</button>
+        <a asp-action="Index" class="btn btn-secondary">RESET</a>
+    </form>
+</div>
+
+@if (!Model.Members.Any())
+{
+    <div class="card" style="text-align:center; color:var(--text-muted);">AUCUN MEMBRE TROUVÉ.</div>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>NOM</th>
+                <th>ADHÉSION</th>
+                <th>NEWSLETTER</th>
+                <th>REGISTRE</th>
+                <th>ACTIONS</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Members)
+            {
+                <tr>
+                    <td><span class="badge">@item.Id</span></td>
+                    <td style="font-weight:700;">@item.FirstName.ToUpper() @item.LastName.ToUpper()</td>
+                    <td><span class="badge">@item.MembershipType?.Name.ToUpper()</span></td>
+                    <td>
+                        @if (item.IsSubscribedToNewsletter)
+                        {
+                            <span style="color:var(--success); font-weight:700;">[OUI]</span>
+                        }
+                        else
+                        {
+                            <span style="color:var(--text-muted);">[NON]</span>
+                        }
+                    </td>
+                    <td style="font-size:0.75rem; color:var(--text-muted);">@item.RegistrationDate.ToString("dd/MM/yyyy")</td>
+                    <td style="display:flex; gap:1rem;">
+                        <a asp-action="Edit" asp-route-id="@item.Id" style="font-size:0.7rem; font-weight:700; color:var(--text-muted);">[EDIT]</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" style="font-size:0.7rem; font-weight:700; color:var(--danger);">[DEL]</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div style="display:flex; gap:0.5rem; justify-content:center; margin-top:2rem;">
+        @for (int i = 1; i <= Model.TotalPages; i++)
+        {
+            <a asp-action="Index" asp-route-page="@i" asp-route-searchString="@Model.SearchString" 
+               class="btn @(i == Model.CurrentPage ? "" : "btn-secondary")" style="padding: 0.4rem 0.8rem; font-size:0.65rem;">@i</a>
+        }
+    </div>
+}
