@@ -1,0 +1,27 @@
+@using Microsoft.AspNetCore.Identity
+@using SecureCore.Models
+@inject SignInManager<CoreUser> SignInManager
+@inject UserManager<CoreUser> UserManager
+
+<ul class="auth-links" style="display:flex; list-style:none; gap:1.5rem; align-items:center;">
+@if (SignInManager.IsSignedIn(User))
+{
+    <li>
+        <a asp-area="Identity" asp-page="/Account/Manage/Index" style="color:var(--text); font-size:0.8rem; font-weight:700;">@User.Identity?.Name.ToUpper()</a>
+    </li>
+    <li>
+        <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })" style="display:inline;">
+            <button type="submit" style="background:none; border:none; color:var(--text-muted); font-family:inherit; font-size:0.8rem; font-weight:700; cursor:pointer;">DÉCONNEXION</button>
+        </form>
+    </li>
+}
+else
+{
+    <li>
+        <a asp-area="Identity" asp-page="/Account/Register" style="color:var(--text-muted); font-size:0.8rem; font-weight:700;">S'INSCRIRE</a>
+    </li>
+    <li>
+        <a asp-area="Identity" asp-page="/Account/Login" class="btn" style="padding: 0.4rem 1rem; font-size:0.7rem;">CONNEXION</a>
+    </li>
+}
+</ul>

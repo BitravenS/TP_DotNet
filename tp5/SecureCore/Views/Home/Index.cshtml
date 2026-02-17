@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Accueil";
+}
+
+<div class="hero">
+    <h1>SECURECORE</h1>
+    <p>Infrastructure d'authentification et de sécurité réseau hautement sécurisée.</p>
+    <div style="margin-top:3rem;">
+        <a asp-area="Identity" asp-page="/Account/Login" class="btn">ACCÉDER AU TERMINAL</a>
+    </div>
+</div>
+
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:2rem; margin-top:4rem;">
+    <div class="card">
+        <h3>SÉCURITÉ</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin:1rem 0;">Chiffrement de bout en bout et gestion des identités.</p>
+    </div>
+    <div class="card">
+        <h3>CONTRÔLE</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin:1rem 0;">Audit complet des accès et des transactions.</p>
+    </div>
+    <div class="card">
+        <h3>PERFORMANCE</h3>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin:1rem 0;">Architecture optimisée pour une latence minimale.</p>
+    </div>
+</div>
